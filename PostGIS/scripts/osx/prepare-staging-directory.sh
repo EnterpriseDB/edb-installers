@@ -45,7 +45,7 @@ cp "$SRC"/utils/*.pl "$PGIS/utils/"
 # server installer ships (they live in the same lib dir, so PostGIS must not
 # overwrite them: its uninstaller would delete them). libcurl is bundled
 # because PG15-17 do not ship it; the installer skips it if already present.
-SERVER_OWNED='libssl* libcrypto* libz.* libxml2* libxslt* libiconv* libzstd* liblz4* libedit* libicu* libkrb5* libgss* libk5* libcom_err*'
+SERVER_OWNED='libpq* libssl* libcrypto* libz.* libxml2* libxslt* libiconv* libzstd* liblz4* libedit* libicu* libkrb5* libgss* libk5* libcom_err*'
 SEEN="$(mktemp)"
 
 link_deps() {  # <mach-o file>: copy every library it links, and theirs
