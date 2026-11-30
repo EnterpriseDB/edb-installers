@@ -41,8 +41,11 @@ if [ -n "$PDF" ]; then cp -p "$PDF" "$PGIS/doc/postgis/"; else echo "WARNING: Po
 cp -pR "$SRC/doc/man" "$PGIS/"
 cp "$SRC"/utils/*.pl "$PGIS/utils/"
 
-# Runtime libraries: what the modules and tools link, except what the PG server provides
-SERVER_LIB="${PGSQL:?PGSQL not set}/lib"
+# Runtime libraries: what the modules and tools link, except the ones the PG
+# server installer ships (they live in the same lib dir, so PostGIS must not
+# overwrite them: its uninstaller would delete them). libcurl is bundled
+# because PG15-17 do not ship it; the installer skips it if already present.
+SERVER_OWNED='libssl* libcrypto* libz.* libxml2* libxslt* libiconv* libzstd* liblz4* libedit* libicu* libkrb5* libgss* libk5* libcom_err*'
 SEEN="$(mktemp)"
 
 link_deps() {  # <mach-o file>: copy every library it links, and theirs
@@ -57,11 +60,11 @@ copy_dep() {  # <library name> <linked from>
   [ "$name" = "$2" ] && return
   grep -qx "$name" "$SEEN" && return
   echo "$name" >> "$SEEN"
-  [ -e "$SERVER_LIB/$name" ] && return
+  for p in $SERVER_OWNED; do case "$name" in $p) return ;; esac; done
   for d in "$DEP_PREFIX/lib" "$DEP_PREFIX/boost/lib"; do
     [ -e "$d/$name" ] && { f="$d/$name"; break; }
   done
-  [ -n "$f" ] || { echo "ERROR: $name (linked from $2) is in neither $DEP_PREFIX nor the PG server"; exit 1; }
+  [ -n "$f" ] || { echo "ERROR: $name (linked from $2) is not in $DEP_PREFIX"; exit 1; }
   while :; do
     cp -pR "$f" "$PGIS/lib/"
     [ -L "$f" ] || break
@@ -76,6 +79,7 @@ for f in "$PGIS"/bin/* "$PGIS"/lib/postgresql/*; do
   file "$f" | grep -q Mach-O && link_deps "$f"
 done
 rm -f "$SEEN"
+
 cp -pR "$DEP_PREFIX/share/proj" "$PGIS/share/"
 cp -pR "$DEP_PREFIX/share/gdal" "$PGIS/share/"
 

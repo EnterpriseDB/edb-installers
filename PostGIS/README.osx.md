@@ -82,7 +82,7 @@ The `PostGIS` tree has this layout:
 | --- | --- |
 | `bin/` | `shp2pgsql`, `pgsql2shp` |
 | `lib/postgresql/` | PostGIS modules (`postgis-<major>.dylib`, etc.) |
-| `lib/` | Runtime libraries: those the modules and tools link, transitively, from `<dep-prefix>`, except the ones the PG server already provides (`<pgsql-dir>/lib`) |
+| `lib/` | Runtime libraries: those the modules and tools link, transitively, from `<dep-prefix>`, except the ones the PostgreSQL installer ships (OpenSSL, zlib, libxml2, libiconv, zstd, ...) |
 | `share/` | Extension files, plus `proj` and `gdal` data |
 | `doc/postgis/` | `postgis.html` (built as `postgis-en.html` from 3.6), `style.css`, `images/`, PDF |
 | `man/`, `utils/` | Man pages and the Perl utilities |
