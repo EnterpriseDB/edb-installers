@@ -1063,7 +1063,7 @@ EOF
                 </folder>
                 <folder>
                     <description>Program Files</description>
-                    <destination>${sharedir}</destination>
+                    <destination>${parentlibdir}/share</destination>
                     <name>programfilesgdalosx</name>
                     <platforms>osx</platforms>
                     <distributionFileList>
@@ -1074,7 +1074,7 @@ EOF
                 </folder>
                 <folder>
                     <description>Program Files</description>
-                    <destination>${sharedir}</destination>
+                    <destination>${parentlibdir}/share</destination>
                     <name>programfilesprojosx</name>
                     <platforms>osx</platforms>
                     <distributionFileList>

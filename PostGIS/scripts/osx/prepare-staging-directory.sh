@@ -41,11 +41,12 @@ if [ -n "$PDF" ]; then cp -p "$PDF" "$PGIS/doc/postgis/"; else echo "WARNING: Po
 cp -pR "$SRC/doc/man" "$PGIS/"
 cp "$SRC"/utils/*.pl "$PGIS/utils/"
 
-# Runtime libraries: what the modules and tools link, except the ones the PG
-# server installer ships (they live in the same lib dir, so PostGIS must not
-# overwrite them: its uninstaller would delete them). libcurl is bundled
-# because PG15-17 do not ship it; the installer skips it if already present.
-SERVER_OWNED='libpq* libssl* libcrypto* libz.* libxml2* libxslt* libiconv* libzstd* liblz4* libedit* libicu* libkrb5* libgss* libk5* libcom_err*'
+# Runtime libraries: what the modules and tools link, except the ones the
+# PostgreSQL server already ships. They live in the same lib dir, so PostGIS
+# must not overwrite them: its uninstaller would delete them. "Ships" is read
+# from the server itself ($PGSQL/lib), so there is no list to keep up to date.
+# A library the server lacks (libcurl on PG15-17) is bundled; the installer
+# installs it only if it is still absent (see installer.xml).
 SEEN="$(mktemp)"
 
 link_deps() {  # <mach-o file>: copy every library it links, and theirs
@@ -60,7 +61,7 @@ copy_dep() {  # <library name> <linked from>
   [ "$name" = "$2" ] && return
   grep -qx "$name" "$SEEN" && return
   echo "$name" >> "$SEEN"
-  for p in $SERVER_OWNED; do case "$name" in $p) return ;; esac; done
+  [ -e "$PGSQL/lib/$name" ] && return   # the server already ships it
   for d in "$DEP_PREFIX/lib" "$DEP_PREFIX/boost/lib"; do
     [ -e "$d/$name" ] && { f="$d/$name"; break; }
   done

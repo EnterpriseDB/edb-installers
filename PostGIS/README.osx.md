@@ -41,8 +41,23 @@ the file into one common prefix, referred to below as `<dep-prefix>`.
 
 ### Run-time dependencies
 
-The libraries shipped inside the installer are listed in
-[`dependencies.txt`](dependencies.txt).
+The libraries the installer can ship are listed in
+[`dependencies.txt`](dependencies.txt). The list is informational: the build
+bundles what the PostGIS modules and tools actually link (transitively),
+minus every library the PostgreSQL server already ships.
+
+PostGIS never installs over, or removes, a server library. The installer
+extracts into the server's `lib/` folder, and its uninstaller deletes
+everything it installed, so a bundled copy of a server library would break the
+server. The rule is therefore decided from the server itself, not from a list:
+
+- `prepare-staging-directory.sh` skips a library when `<pgsql-dir>/lib` already
+  has a file of that name, so nothing needs updating when the server's
+  libraries change.
+- The workflow fails the build if a bundled file has the same name as a server
+  file, or if a binary needs a library or function the server does not have.
+- `libcurl` (needed by PROJ) is the exception: PG15-17 do not ship it, so it
+  is bundled then, and the installer installs it only if it is absent.
 
 ## Part 1: Build the binaries
 
@@ -82,8 +97,8 @@ The `PostGIS` tree has this layout:
 | --- | --- |
 | `bin/` | `shp2pgsql`, `pgsql2shp` |
 | `lib/postgresql/` | PostGIS modules (`postgis-<major>.dylib`, etc.) |
-| `lib/` | Runtime libraries: those the modules and tools link, transitively, from `<dep-prefix>`, except the ones the PostgreSQL installer ships (OpenSSL, zlib, libxml2, libiconv, zstd, ...) |
-| `share/` | Extension files, plus `proj` and `gdal` data |
+| `lib/` | Runtime libraries: those the modules and tools link, transitively, from `<dep-prefix>`, except the ones already in `<pgsql-dir>/lib` (the server's OpenSSL, zlib, libxml2, zstd, ...) |
+| `share/` | Extension files, plus `proj` and `gdal` data. The installer puts `proj` and `gdal` in `<PostgreSQL>/share/`, where PROJ and GDAL look for them, and the extension files in the server's `share/postgresql` |
 | `doc/postgis/` | `postgis.html` (built as `postgis-en.html` from 3.6), `style.css`, `images/`, PDF |
 | `man/`, `utils/` | Man pages and the Perl utilities |
 
