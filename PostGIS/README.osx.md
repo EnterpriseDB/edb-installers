@@ -98,7 +98,7 @@ The `PostGIS` tree has this layout:
 | --- | --- |
 | `bin/` | `shp2pgsql`, `pgsql2shp` |
 | `lib/postgresql/` | PostGIS modules (`postgis-<major>.dylib`, etc.) |
-| `lib/` | Runtime libraries: those the modules and tools link, transitively, from `<dep-prefix>`, except the ones already in `<pgsql-dir>/lib` (the server's OpenSSL, zlib, libxml2, zstd, ...) |
+| `lib/` | Runtime libraries: those the modules and tools link, transitively, from `<dep-prefix>`, except the ones already in `<pgsql-dir>/lib` (the server's OpenSSL, zlib, libxml2, zstd, ...). The symlinks of the bundled libraries (`libgeos_c.dylib` -> `libgeos_c.1.dylib` -> the versioned file) are kept as symlinks, never copied as extra files |
 | `share/` | Extension files, plus `proj` and `gdal` data. The installer puts `proj` and `gdal` in `<PostgreSQL>/share/`, where PROJ and GDAL look for them, and the extension files in the server's `share/postgresql` |
 | `doc/postgis/` | `postgis.html` (built as `postgis-en.html` from 3.6), `style.css`, `images/`, PDF |
 | `man/`, `utils/` | Man pages and the Perl utilities |

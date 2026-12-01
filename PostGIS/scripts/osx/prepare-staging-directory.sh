@@ -81,6 +81,27 @@ for f in "$PGIS"/bin/* "$PGIS"/lib/postgresql/*; do
 done
 rm -f "$SEEN"
 
+# Keep the symlinks of the bundled libraries (libgeos_c.dylib -> libgeos_c.1.dylib ->
+# libgeos_c.1.20.5.dylib), as the server does. The binaries link the versioned file
+# names, so only the real files are needed to run, but the links cost nothing and
+# keep the layout like the dependency packages (for example for -lgeos_c).
+# A link is kept only if the file it ends at was bundled, and never under a name
+# the server already ships.
+for d in "$DEP_PREFIX/lib" "$DEP_PREFIX/boost/lib"; do
+  for l in "$d"/*.dylib; do
+    [ -L "$l" ] || continue
+    n="$(basename "$l")"
+    [ -e "$PGSQL/lib/$n" ] && continue
+    [ -e "$PGIS/lib/$n" ] && continue
+    t="$l"
+    while [ -L "$t" ]; do
+      r="$(readlink "$t")"
+      case "$r" in /*) t="$r" ;; *) t="$(dirname "$t")/$r" ;; esac
+    done
+    [ -f "$PGIS/lib/$(basename "$t")" ] && cp -pR "$l" "$PGIS/lib/"
+  done
+done
+
 cp -pR "$DEP_PREFIX/share/proj" "$PGIS/share/"
 cp -pR "$DEP_PREFIX/share/gdal" "$PGIS/share/"
 
