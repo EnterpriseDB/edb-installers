@@ -23,6 +23,7 @@ If you only want the binaries, stop after part 1.
 | Toolchain | Xcode Command Line Tools (`xcode-select --install`) and [Homebrew](https://brew.sh/) |
 | Docs | `brew install docbook docbook-xsl imagemagick` |
 | Licenses | `brew install dos2unix` |
+| MVT and Geobuf | `brew install protobuf-c` (only the `protoc-c` compiler; the library is our `protobuf-c` dependency) |
 | Installer (part 2 only) | [BitRock InstallBuilder](https://installbuilder.com/) |
 
 You also need a universal PostgreSQL installation (its `pg_config`, headers

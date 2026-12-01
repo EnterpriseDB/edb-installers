@@ -5,7 +5,9 @@
 # Usage: compile.sh <source-dir> <dep-prefix> <pgsql-dir> <build-stage>
 #
 # Expects PG_ARCH_OSX_CFLAGS and MACOSX_DEPLOYMENT_TARGET to be set, and
-# docbook-xsl to be installed with Homebrew.
+# docbook-xsl and protobuf-c to be installed with Homebrew. Homebrew supplies only
+# the protoc-c compiler (it generates C code while PostGIS builds); libprotobuf-c,
+# the library MVT and Geobuf link against, is our universal build in <dep-prefix>.
 
 set -xe
 
@@ -13,7 +15,7 @@ SRC="$1"; DEP_PREFIX="$2"; PGSQL="$3"; BUILD_STAGE="$4"
 
 cd "$SRC"
 
-export PATH="$DEP_PREFIX/bin:$PATH"
+export PATH="$DEP_PREFIX/bin:$(brew --prefix protobuf-c)/bin:$PATH"
 export CFLAGS="$PG_ARCH_OSX_CFLAGS" CXXFLAGS="$PG_ARCH_OSX_CFLAGS"
 export LDFLAGS="-L$DEP_PREFIX/lib"
 export PROJ_CFLAGS="-I$DEP_PREFIX/include" PROJ_LIBS="-L$DEP_PREFIX/lib -lproj"
@@ -28,7 +30,7 @@ XSLDIR="$(brew --prefix docbook-xsl)/docbook-xsl"
   --with-xml2config="$DEP_PREFIX/bin/xml2-config" \
   --with-libiconv="$DEP_PREFIX" \
   --with-jsondir="$DEP_PREFIX" \
-  --without-protobuf \
+  --with-protobufdir="$DEP_PREFIX" \
   --with-pcredir="$DEP_PREFIX" \
   --with-sfcgal="$DEP_PREFIX/bin/sfcgal-config" \
   --with-address_standardizer
