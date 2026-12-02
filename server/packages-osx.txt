@@ -1,4 +1,4 @@
-openssl-3.5.9-osx.tar.bz2
+openssl-3.5.10-osx.tar.bz2
 zlib-1.4-osx.tar.bz2
 zstd-1.6.0-osx.tar.bz2
 lz4-1.11.1-osx.tar.bz2
