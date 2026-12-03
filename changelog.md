@@ -11,11 +11,12 @@
   - Updated `package` to `version`
 -->
 
-## [18.7-3] - 2026-12-04
+## [18.7-3] (Windows) / [18.7-2] (macOS) - 2026-12-04
 
 - **Dependencies:**
   - Updated `zstd` to `1.6.0` (security fixes)
   - Updated `openssl` to `3.5.10` (security fixes)
+  - Update `expat` to `2.11.0` (security fixes)
 
 ## [18.7-2] - 2026-11-19
 
