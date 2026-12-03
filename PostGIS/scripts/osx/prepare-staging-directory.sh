@@ -24,7 +24,7 @@ cp -pR "$BUILD_STAGE/share/." "$PGIS/share/"
 for b in shp2pgsql pgsql2shp; do
   f="$(find "$BUILD_STAGE" -type f -name "$b" | head -1)"
   [ -n "$f" ] || { echo "ERROR: $b not installed"; exit 1; }
-  cp -p "$(dirname "$f")"/* "$PGIS/bin/"
+  cp -p "$f" "$PGIS/bin/"
 done
 
 # Docs and utilities
