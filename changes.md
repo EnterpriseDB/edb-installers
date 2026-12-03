@@ -2,7 +2,7 @@
 ## Changes 🛠️
 - **Dependencies (macOS & Windows)**
     - Update `zstd` to version `1.6.0` (security fixes)
-    - Update `openssl` version to `3.5.10` (security fixes)
+    - Update `openssl` to version `3.5.10` (security fixes)
       
 -------------------------------------------------------------------------------------------------------------------------------
 
