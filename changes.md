@@ -1,3 +1,11 @@
+# PostgreSQL installer release 15.20-3 (2026-12-04)
+## Changes 🛠️
+- **Dependencies (macOS & Windows)**
+    - Update `zstd` to version `1.6.0` (security fixes)
+    - Update `openssl` version to `3.5.10` (security fixes)
+      
+-------------------------------------------------------------------------------------------------------------------------------
+
 # PostgreSQL installer release 15.20-2 (2026-11-19)
 ## Changes 🛠️
 ## Bug Fixes 🐛
