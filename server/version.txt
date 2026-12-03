@@ -1,5 +1,5 @@
 pg_major_version=16
 pg_minor_version=16
 pgadmin4=9.19
-languagepack=4.12-1
+languagepack=4.12-2
 stackbuilder=4.2.2
