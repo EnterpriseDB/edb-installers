@@ -32,9 +32,9 @@
   - Updated `pgAdmin4` to `9.19`
   - Updated `lz4` to `1.11.1`
   - Updated `zlib` to `1.4` (security fixes)
-  - Updated `wxwidgets` to `3.2.12` (Windows)
-  - Updated `curl` to `8.23.0` (Windows)
-  - Updated `krb5` to `1.22.3` (macOS)
+  - Updated `wxwidgets` to `3.2.12`
+  - Updated `curl` to `8.23.0`
+  - Updated `krb5` to `1.22.3`
 
 ## [15.19-5] - 2026-10-01
 
@@ -51,7 +51,7 @@
 ## [15.19-3] - 2026-09-01
 
 - **Dependencies:**
-  - Updated OpenSSL DLLs to `3.5.8` in `pgAdmin 4\runtime` (Windows)
+  - Updated OpenSSL DLLs to `3.5.8` in `pgAdmin 4\runtime`
 
 ## [15.19-2] - 2026-08-31
 
@@ -79,9 +79,9 @@
   - Updated `libxml2` to `2.15.3`
   - Updated `wxwidgests` to `3.2.10`
   - Updated `curl` to `8.20.0`
-  - Updated `libiconv` to `1.19` (macOS)
-  - Updated `e2fsprogs` to `1.47.4` (macOS)
-  - Updated `expat` to `2.8.0` (macOS)
+  - Updated `libiconv` to `1.19`
+  - Updated `e2fsprogs` to `1.47.4`
+  - Updated `expat` to `2.8.0`
 
 ## [15.17-3] - 2026-04-15
 
@@ -89,7 +89,7 @@
   - Updated `pgAdmin4` to `9.14`
   - Updated `openssl` to `3.0.20`
   - Updated `curl` to `8.19.0`
-  - Updated `libpng` to `1.6.57` (macOS)
+  - Updated `libpng` to `1.6.57`
 
 ## [15.17-2] - 2026-03-06
 
@@ -107,9 +107,9 @@
 - **Fix:** Digitally signed getlocales.ps1 and inicluster.ps1 to resolve PowerShell execution policy errors (UnauthorizedAccess) during PostgreSQL installation on Windows machines ([#438](https://github.com/EnterpriseDB/edb-installers/issues/438), [#452](https://github.com/EnterpriseDB/edb-installers/issues/452), [#459](https://github.com/EnterpriseDB/edb-installers/issues/459), [#488](https://github.com/EnterpriseDB/edb-installers/issues/488)).
 - **Dependencies:**
   - Updated `pgAdmin4` to `9.12`
-  - Updated `libpng` to `1.6.55` (macOS)
-  - Updated `wxwidgets` to `3.2.9` (macOS)
-  - Updated `openssl` to `3.0.19` (macOS)
+  - Updated `libpng` to `1.6.55`
+  - Updated `wxwidgets` to `3.2.9`
+  - Updated `openssl` to `3.0.19`
 
 ## [15.15-3] - 2026-02-09
 
@@ -131,20 +131,20 @@
 - **Dependencies:**
   - Updated `pgAdmin4` to `9.9`
   - Updated `libxslt` to `1.1.43-2`. This includes security patch CVE-2025-7424, which addresses a type confusion vulnerability in xmlNode.psvi when handling stylesheet and source nodes.
-  - Updated `curl` to `8.17.0` (macOS)
-  - Updated `pcre` to `10.47` (macOS)
-  - Updated `libedit` to `20251016-3.1` (macOS)
-  - Updated `krb5` to `1.22.1` (macOS)
+  - Updated `curl` to `8.17.0`
+  - Updated `pcre` to `10.47`
+  - Updated `libedit` to `20251016-3.1`
+  - Updated `krb5` to `1.22.1`
 
 ## [15.14-2] - 2025-10-09
 
 - **Dependencies:**
   - Updated `openssl` to `3.0.18`
   - Updated `curl` to `8.16.0`
-  - Updated `pcre2` to `10.46` (macOS)
-  - Updated `libxml2` to `2.14.6` (macOS)
-  - Updated `expat` to `2.7.3` (macOS)
-  - Updated `libxml2` to `2.13.9` (Windows)
+  - Updated `pcre2` to `10.46`
+  - Updated `libxml2` to `2.14.6`
+  - Updated `expat` to `2.7.3`
+  - Updated `libxml2` to `2.13.9`
 
 ## [15.14-1] - 2025-08-14
 
@@ -156,7 +156,7 @@
   - Updated `pgAdmin4` to `9.6`
   - Updated `curl` to `8.15.0`
   - Updated `openssl` to `3.0.17`
-  - Updated `libpng2` to `1.6.50` (macOS)
-  - Updated `e2fsprogs` to `1.47.3` (macOS)
-  - Updated `libxml2` to `2.14.5` (macOS)
-  - Updated `libxml2` to `2.13.8-2` (Windows). This includes security patches/commits from HEAD of 2.13 (up to a489aca8) to 2.13.8.
+  - Updated `libpng2` to `1.6.50`
+  - Updated `e2fsprogs` to `1.47.3`
+  - Updated `libxml2` to `2.14.5`
+  - Updated `libxml2` to `2.13.8-2`. This includes security patches/commits from HEAD of 2.13 (up to a489aca8) to 2.13.8.
