@@ -1,5 +1,5 @@
 curl-8.23.0-windows-x64.tar.bz2
-zstd-1.5.7-windows-x64.tar.bz2
+zstd-1.6.0-windows-x64.tar.bz2
 lz4-1.11.1-windows-x64.tar.bz2
 libxml2-2.15.4-windows-x64.tar.bz2
 libxslt-1.1.45-windows-x64.tar.bz2
@@ -9,4 +9,4 @@ icu-78.3-windows-x64.tar.bz2
 uuid-1.6.2-windows-x64.tar.bz2	
 wxwidgets-3.2.12-windows-x64.tar.bz2
 gettext-1.0-windows-x64.tar.bz2
-openssl-3.5.9-windows-x64.tar.bz2
+openssl-3.5.10-windows-x64.tar.bz2
