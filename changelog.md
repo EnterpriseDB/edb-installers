@@ -10,10 +10,11 @@
 - **Dependencies:**
   - Updated `package` to `version`
 -->
-## [19.0-3] - 2026-12-04
+## [19.0-3] (Windows) / [19.0-2] (macOS) - 2026-12-04
 - **Dependencies:**
   - Update `zstd` to `1.6.0` (security fixes)
   - Update `openssl` to `3.5.10` (security fixes)
+  - Update `expat` to `2.11.0` (security fixes)
   
 ## [19.0-2] - 2026-11-23
 - **Fix:** - Windows: The Windows installer ran "cmd.exe /c powershell ..." to resolve the latest pgAdmin 4 version, and install-pgadmin.bat called bare "powershell" and "curl".
