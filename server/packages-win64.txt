@@ -1,8 +1,8 @@
 curl-8.23.0-windows-x64.tar.bz2
 zstd-1.6.0-windows-x64.tar.bz2
 lz4-1.11.1-windows-x64.tar.bz2
-libxml2-2.15.4-1-windows-x64.tar.bz2
-libxslt-1.1.45-1-windows-x64.tar.bz2
+libxml2-2.15.4-windows-x64.tar.bz2
+libxslt-1.1.45-windows-x64.tar.bz2
 iconv-1.15-windows-x64.tar.bz2
 zlib-1.4-windows-x64.tar.bz2
 icu-67-1-windows-x64.tar.bz2
