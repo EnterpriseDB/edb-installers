@@ -1,13 +1,9 @@
 #!/bin/bash
 #
 # Configure, build and install PostGIS (with docs) into <build-stage> via DESTDIR.
-#
 # Usage: compile.sh <source-dir> <dep-prefix> <pgsql-dir> <build-stage>
-#
-# Expects PG_ARCH_OSX_CFLAGS and MACOSX_DEPLOYMENT_TARGET to be set, and
-# docbook-xsl and protobuf-c to be installed with Homebrew. Homebrew supplies only
-# the protoc-c compiler (it generates C code while PostGIS builds); libprotobuf-c,
-# the library MVT and Geobuf link against, is our universal build in <dep-prefix>.
+# Needs PG_ARCH_OSX_CFLAGS, MACOSX_DEPLOYMENT_TARGET, and Homebrew docbook-xsl and protobuf-c
+# (protoc-c compiler only; libprotobuf-c comes from <dep-prefix>).
 
 set -xe
 

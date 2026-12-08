@@ -1,12 +1,7 @@
 #!/bin/bash
 #
-# Assemble the macOS InstallBuilder staging tree for PostGIS in $STAGE:
-# the PostGIS tree (modules, tools, docs and bundled dependency libraries)
-# from a `make install DESTDIR` build, plus the installer scripts and project.
-#
-# Expects STAGE, BUILD_STAGE, DEP_PREFIX, PGSQL and POSTGIS_VERSION in the environment,
-# the PostGIS source in ./postgis-$POSTGIS_VERSION and this repository in
-# ./packaging-config.
+# Assemble the PostGIS staging tree in $STAGE (modules, tools, docs, libraries, installer files).
+# Needs STAGE, BUILD_STAGE, DEP_PREFIX, PGSQL, POSTGIS_VERSION, ./postgis-$POSTGIS_VERSION and ./packaging-config.
 
 set -xe
 
@@ -43,12 +38,8 @@ if [ -n "$PDF" ]; then cp -p "$PDF" "$PGIS/doc/postgis/"; else echo "WARNING: Po
 cp -pR "$SRC/doc/man" "$PGIS/"
 cp "$SRC"/utils/*.pl "$PGIS/utils/"
 
-# Runtime libraries: what the modules and tools link, except the ones the
-# PostgreSQL server already ships. They live in the same lib dir, so PostGIS
-# must not overwrite them: its uninstaller would delete them. "Ships" is read
-# from the server itself ($PGSQL/lib), so there is no list to keep up to date.
-# A library the server lacks (libcurl on PG15-17) is bundled; the installer
-# installs it only if it is still absent (see installer.xml).
+# Bundle the libraries the modules and tools link, except those already in $PGSQL/lib
+# (the server's own, never overwritten). libcurl (PG15-17) is installed only if absent.
 SEEN="$(mktemp)"
 
 link_deps() {  # <mach-o file>: copy every library it links, and theirs
