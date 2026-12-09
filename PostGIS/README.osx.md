@@ -1,35 +1,40 @@
-# Building PostGIS for macOS
+# PostGIS for macOS
 
-This document describes how to build PostGIS for macOS from this
-repository. See the [root README](../README.md) for what the installer
-bundles.
+This folder holds the files that build the PostGIS macOS installer. The
+binaries are not built from this repository: the `mac-installer-pg.yml`
+workflow in `postgis-packaging-foundation` builds PostGIS, assembles the
+installer and tests it, one run per (PostgreSQL, PostGIS) pair. It takes this
+repository (branch given as `packaging-ref`) as `./packaging-config`. See the
+[root README](../README.md) for what the installer bundles and
+[`changelog.md`](changelog.md) for what changed in each release.
 
-The build has two independent parts:
+| File | Used for |
+| --- | --- |
+| `scripts/osx/compile.sh` | Configure, build and install PostGIS (with docs) into a scratch `DESTDIR` |
+| `scripts/osx/prepare-staging-directory.sh` | Assemble the `PostGIS` tree and the installer files |
+| `license.sh` | Generate the third-party license file |
+| `installer.xml.in`, `i18n/`, `resources/` | InstallBuilder project |
+| `dependencies-dev.txt` | Packages the workflow downloads to build PostGIS |
+| `dependencies.txt` | Libraries the installer may ship (informational) |
 
-1. **Build the PostGIS binaries**: a relocatable universal `PostGIS` tree
-   built against a PostgreSQL installation. No installer tooling is needed.
-2. **Generate the installer** (`.app`, shipped as a `.zip`) from those
-   binaries. Only needed if you want the installer.
-
-If you only want the binaries, stop after part 1.
-
-## Build environment
+## Build requirements
 
 | | |
 | --- | --- |
 | Build machine | macOS 15 (Sequoia). macOS binaries can only be built on macOS. |
 | Output | Universal binaries (arm64 + x86_64) |
-| Minimum macOS for end users | 13 |
-| Toolchain | Xcode Command Line Tools (`xcode-select --install`) and [Homebrew](https://brew.sh/) |
+| Minimum macOS for end users | 12 for PostgreSQL 15-17, 13 for PostgreSQL 18, 14 for PostgreSQL 19 |
+| Toolchain | Xcode Command Line Tools and [Homebrew](https://brew.sh/) |
 | Docs | `brew install docbook docbook-xsl imagemagick` |
 | Licenses | `brew install dos2unix` |
 | MVT and Geobuf | `brew install protobuf-c` (only the `protoc-c` compiler; the library is our `protobuf-c` dependency) |
-| Installer (part 2 only) | [BitRock InstallBuilder](https://installbuilder.com/) |
+| Installer | [BitRock InstallBuilder](https://installbuilder.com/) |
 
-You also need a universal PostgreSQL installation (its `pg_config`, headers
-and libraries) for the same major version the installer targets. The
-PostgreSQL binaries archive produced by the [server build](../server/README.osx.md)
-works.
+PostGIS is built against a universal PostgreSQL installation of the same major
+version (its `pg_config`, headers and libraries), taken from the
+[server build](../server/README.osx.md). A PostGIS module needs a server at
+least as new as the one it was built against. See `changelog.md` for the
+versions of each release.
 
 ## Third-party dependencies
 
@@ -37,8 +42,8 @@ works.
 
 The third-party libraries are compiled by EDB from source as universal
 binaries. They are listed in
-[`dependencies-dev-3.6.txt`](dependencies-dev-3.6.txt). Merge all packages of
-the file into one common prefix, referred to below as `<dep-prefix>`.
+[`dependencies-dev.txt`](dependencies-dev.txt). The workflow merges all
+packages of the file into one common prefix (`DEP_PREFIX`).
 
 ### Run-time dependencies
 
@@ -52,73 +57,39 @@ extracts into the server's `lib/` folder, and its uninstaller deletes
 everything it installed, so a bundled copy of a server library would break the
 server. The rule is therefore decided from the server itself, not from a list:
 
-- `prepare-staging-directory.sh` skips a library when `<pgsql-dir>/lib` already
-  has a file of that name, so nothing needs updating when the server's
+- `prepare-staging-directory.sh` skips a library when the server's `lib/`
+  already has a file of that name, so nothing needs updating when the server's
   libraries change.
 - The workflow fails the build if a bundled file has the same name as a server
   file, or if a binary needs a library or function the server does not have.
 - `libcurl` (needed by PROJ) is the exception: PG15-17 do not ship it, so it
   is bundled then, and the installer installs it only if it is absent.
 
-## Part 1: Build the binaries
+The dependency libraries keep their default install names (for example
+`libz.1.dylib`, `libgeos_c.1.dylib`) with an `@rpath` prefix, so a server
+library resolves to the server's own copy whatever its version.
 
-Download and unpack the PostGIS source tarball from
-<https://download.osgeo.org/postgis/source/>, then set these variables
-first:
+## The PostGIS tree
 
-```
-export PG_ARCH_OSX_CFLAGS="-mmacosx-version-min=13 -arch x86_64 -arch arm64"
-export MACOSX_DEPLOYMENT_TARGET=13
-```
-
-`scripts/osx/compile.sh` configures, builds and installs PostGIS (with docs)
-into a scratch directory (`<build-stage>`):
-
-```
-PostGIS/scripts/osx/compile.sh <source-dir> <dep-prefix> <pgsql-dir> <build-stage>
-```
-
-| Argument | Meaning |
-| --- | --- |
-| `source-dir` | Unpacked PostGIS source |
-| `dep-prefix` | The merged third-party dependency prefix |
-| `pgsql-dir` | The universal PostgreSQL installation (contains `bin/pg_config`) |
-| `build-stage` | Scratch `DESTDIR` for `make install` |
-
-Then assemble the installed files and the bundled dependency libraries into
-one `PostGIS` tree under `<stage>`. This is done by
-`scripts/osx/prepare-staging-directory.sh`, which also lays out the
-installer files (see part 2). Run it from a working directory that contains
-`postgis-<version>` (the source) and this repository as `./packaging-config`,
-with `STAGE`, `BUILD_STAGE`, `DEP_PREFIX`, `PGSQL` and `POSTGIS_VERSION` set.
-
-The `PostGIS` tree has this layout:
+`prepare-staging-directory.sh` assembles the files below under `<stage>/PostGIS`:
 
 | Path | Content |
 | --- | --- |
-| `bin/` | `shp2pgsql`, `pgsql2shp` |
+| `bin/` | `shp2pgsql`, `pgsql2shp`, `raster2pgsql` |
 | `lib/postgresql/` | PostGIS modules (`postgis-<major>.dylib`, etc.) |
-| `lib/` | Runtime libraries: those the modules and tools link, transitively, from `<dep-prefix>`, except the ones already in `<pgsql-dir>/lib` (the server's OpenSSL, zlib, libxml2, zstd, ...). The symlinks of the bundled libraries (`libgeos_c.dylib` -> `libgeos_c.1.dylib` -> the versioned file) are kept as symlinks, never copied as extra files |
+| `lib/` | Runtime libraries: those the modules and tools link, transitively, except the ones already in the server's `lib/` (OpenSSL, zlib, libxml2, zstd, ...). The symlinks of the bundled libraries (`libgeos_c.dylib` -> `libgeos_c.1.dylib` -> the versioned file) are kept as symlinks |
 | `share/` | Extension files, plus `proj` and `gdal` data. The installer puts `proj` and `gdal` in `<PostgreSQL>/share/`, where PROJ and GDAL look for them, and the extension files in the server's `share/postgresql` |
 | `doc/postgis/` | `postgis.html` (built as `postgis-en.html` from 3.6), `style.css`, `images/`, PDF |
 | `man/`, `utils/` | Man pages and the Perl utilities |
 
-Make the result relocatable:
+The workflow then makes the tree relocatable (`server/scripts/osx/rewrite-dylib-refs.sh`),
+extracts `.dSYM` debug symbols (`server/scripts/osx/create-debug-symbols.sh`) and signs the
+binaries.
 
-```
-server/scripts/osx/rewrite-dylib-refs.sh <PostGIS-tree> <dep-prefix>/lib
-```
+## Creating the installer
 
-To extract `.dSYM` debug symbols as well, run:
-
-```
-server/scripts/osx/create-debug-symbols.sh <PostGIS-tree> <output-dir>
-```
-
-## Part 2: Create the installer `osx.zip`
-
-Starting from the `$STAGE` tree of part 1 (with the `PostGIS` tree and
-`debug_symbols` in it, and this repository as `./packaging-config`):
+The installer is built from the stage by the workflow (`$STAGE` with the
+`PostGIS` tree and `debug_symbols`, and this repository as `./packaging-config`):
 
 1. Generate the third-party license file into `$STAGE`:
 
@@ -154,12 +125,24 @@ Starting from the `$STAGE` tree of part 1 (with the `PostGIS` tree and
    ```
 
 The installer needs an existing PostgreSQL installation. It reads
-`/etc/postgres-reg.ini` to find it and installs the PostGIS modules under
-that PostgreSQL's `lib/postgresql`.
+`/etc/postgres-reg.ini` to find it, installs the PostGIS modules under that
+PostgreSQL's `lib/postgresql`, and creates `PostGIS/uninstall-postgis.app` in
+the PostgreSQL folder.
+
+## Testing
+
+The workflow installs the zip on a PostgreSQL server (macOS 15, 15 Intel, 26 and
+Xcode 27 runners) and checks that:
+
+- the install does not change any server library, and the libraries the
+  PostGIS module links all resolve (`otool`);
+- the extensions create and `postgis_full_version()` shows the built version;
+- the PostGIS SQL regression tests run (informational for now, the build does
+  not fail on them);
+- uninstalling PostGIS leaves the server libraries unchanged and the server
+  running.
 
 ## Signing and notarization
 
-The build steps above do not sign or notarize anything. The released
-binaries and installer app are code-signed with EDB's Developer ID
-certificate, and the installer app is notarized with Apple, as a separate
-step after the build.
+The workflow signs the binaries and libraries with EDB's Developer ID
+certificate, and signs and notarizes the installer app with Apple.
