@@ -15,6 +15,8 @@
 
 - **Changed:**
   - Updated `pldebugger` to `1.11` (security fixes)
+- **Dependencies:**
+  - Updated `curl` to `8.24.0` (security fixes)
   
 ## [18.7-3] (Windows) / [18.7-2] (macOS) - 2026-12-04
 
