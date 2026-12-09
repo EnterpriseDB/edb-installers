@@ -11,7 +11,7 @@
   - Updated `package` to `version`
 -->
 
-## [16.16-4] - 2026-12-09
+## [16.16-4] (Windows) - 2026-12-09
 
 - **Changed:**
   - Updated `pldebugger` to `1.11` (security fixes)
