@@ -10,7 +10,7 @@
 - **Dependencies:**
   - Updated `package` to `version`
 -->
-## [19.0-4] (Windows) / [19.0-3] (macOS) - 2026-12-09
+## [19.0-4] (Windows) - 2026-12-09
 - **Dependencies:**
   - Updated `curl` to `8.24.0` (security fixes)
   
