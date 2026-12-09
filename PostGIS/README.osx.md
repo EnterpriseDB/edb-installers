@@ -60,10 +60,6 @@ server. The rule is therefore decided from the server itself, not from a list:
 - `libcurl` (needed by PROJ) is the exception: PG15-17 do not ship it, so it
   is bundled then, and the installer installs it only if it is absent.
 
-The dependency libraries keep their default install names (for example
-`libz.1.dylib`, `libgeos_c.1.dylib`) with an `@rpath` prefix, so a server
-library resolves to the server's own copy whatever its version.
-
 ## The PostGIS tree
 
 `prepare-staging-directory.sh` assembles the files below under `<stage>/PostGIS`:
