@@ -1,10 +1,6 @@
 # PostGIS for macOS
 
-This folder holds the files that build the PostGIS macOS installer. The
-binaries are not built from this repository: the `mac-installer-pg.yml`
-workflow in `postgis-packaging-foundation` builds PostGIS, assembles the
-installer and tests it, one run per (PostgreSQL, PostGIS) pair. It takes this
-repository (branch given as `packaging-ref`) as `./packaging-config`. See the
+This folder holds the files for the PostGIS macOS installer. See the
 [root README](../README.md) for what the installer bundles and
 [`changelog.md`](changelog.md) for what changed in each release.
 
@@ -14,7 +10,7 @@ repository (branch given as `packaging-ref`) as `./packaging-config`. See the
 | `scripts/osx/prepare-staging-directory.sh` | Assemble the `PostGIS` tree and the installer files |
 | `license.sh` | Generate the third-party license file |
 | `installer.xml.in`, `i18n/`, `resources/` | InstallBuilder project |
-| `dependencies-dev.txt` | Packages the workflow downloads to build PostGIS |
+| `dependencies-dev.txt` | Third-party packages used to build PostGIS |
 | `dependencies.txt` | Libraries the installer may ship (informational) |
 
 ## Build requirements
@@ -42,8 +38,8 @@ versions of each release.
 
 The third-party libraries are compiled by EDB from source as universal
 binaries. They are listed in
-[`dependencies-dev.txt`](dependencies-dev.txt). The workflow merges all
-packages of the file into one common prefix (`DEP_PREFIX`).
+[`dependencies-dev.txt`](dependencies-dev.txt). Merge all packages of the file
+into one common prefix (`DEP_PREFIX`).
 
 ### Run-time dependencies
 
@@ -60,8 +56,7 @@ server. The rule is therefore decided from the server itself, not from a list:
 - `prepare-staging-directory.sh` skips a library when the server's `lib/`
   already has a file of that name, so nothing needs updating when the server's
   libraries change.
-- The workflow fails the build if a bundled file has the same name as a server
-  file, or if a binary needs a library or function the server does not have.
+- The build fails if a bundled file has the same name as a server file, or if a binary needs a library or function the server does not have.
 - `libcurl` (needed by PROJ) is the exception: PG15-17 do not ship it, so it
   is bundled then, and the installer installs it only if it is absent.
 
@@ -82,14 +77,12 @@ library resolves to the server's own copy whatever its version.
 | `doc/postgis/` | `postgis.html` (built as `postgis-en.html` from 3.6), `style.css`, `images/`, PDF |
 | `man/`, `utils/` | Man pages and the Perl utilities |
 
-The workflow then makes the tree relocatable (`server/scripts/osx/rewrite-dylib-refs.sh`),
-extracts `.dSYM` debug symbols (`server/scripts/osx/create-debug-symbols.sh`) and signs the
-binaries.
+Then make the tree relocatable (`server/scripts/osx/rewrite-dylib-refs.sh`).
 
 ## Creating the installer
 
-The installer is built from the stage by the workflow (`$STAGE` with the
-`PostGIS` tree and `debug_symbols`, and this repository as `./packaging-config`):
+Starting from the `$STAGE` tree above (with the `PostGIS` tree in it, and this
+repository as `./packaging-config`):
 
 1. Generate the third-party license file into `$STAGE`:
 
@@ -129,20 +122,6 @@ The installer needs an existing PostgreSQL installation. It reads
 PostgreSQL's `lib/postgresql`, and creates `PostGIS/uninstall-postgis.app` in
 the PostgreSQL folder.
 
-## Testing
-
-The workflow installs the zip on a PostgreSQL server (macOS 15, 15 Intel, 26 and
-Xcode 27 runners) and checks that:
-
-- the install does not change any server library, and the libraries the
-  PostGIS module links all resolve (`otool`);
-- the extensions create and `postgis_full_version()` shows the built version;
-- the PostGIS SQL regression tests run (informational for now, the build does
-  not fail on them);
-- uninstalling PostGIS leaves the server libraries unchanged and the server
-  running.
-
 ## Signing and notarization
 
-The workflow signs the binaries and libraries with EDB's Developer ID
-certificate, and signs and notarizes the installer app with Apple.
+The build steps above do not sign or notarize anything. The released installer app is code-signed with EDB's Developer ID certificate and notarized with Apple, as a separate step after the build.
