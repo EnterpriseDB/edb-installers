@@ -1,9 +1,6 @@
 #!/bin/bash
 #
 # Generate postgis_3rd_party_licenses.txt in the staging directory ($STAGE).
-# Reuses generate_3rd_party_license() from ../server/license.sh. Run from
-# packaging-config/PostGIS; deliberately not run with -e/pipefail, as the
-# function's pipelines fail under them.
 
 WD="$(dirname "$PWD")"
 _die() { echo "$@"; exit 1; }
