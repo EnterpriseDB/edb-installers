@@ -15,6 +15,7 @@
 
 - **Changed:**
   - Updated `pldebugger` to `1.11` (security fixes)
+  - Updated `curl` to `8.24.0` (security fixes)
     
 ## [16.16-3] (Windows) / [16.16-2] (macOS) - 2026-12-04
 
