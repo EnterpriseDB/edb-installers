@@ -11,10 +11,12 @@
   - Updated `package` to `version`
 -->
 
-## [18.7-4] (Windows) - 2026-12-09
+## [18.7-4] (Windows) / [18.7-3] (macOS) - 2026-12-09
 
 - **Changed:**
   - Updated `pldebugger` to `1.11` (security fixes)
+- **Dependencies:**
+  - Updated `curl` to `8.24.0` (security fixes)
   
 ## [18.7-3] (Windows) / [18.7-2] (macOS) - 2026-12-04
 
