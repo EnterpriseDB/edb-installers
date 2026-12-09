@@ -11,6 +11,12 @@
   - Updated `package` to `version`
 -->
 
+## [18.7-4] - 2026-12-09
+
+- **Changed:**
+  - Updated `pldebugger` to `1.11` (security fixes)
+  - Updated `system_stats` to `3.2.1`
+    
 ## [18.7-3] (Windows) / [18.7-2] (macOS) - 2026-12-04
 
 - **Dependencies:**
