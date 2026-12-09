@@ -12,7 +12,7 @@ mpfr-4.2.2-osx.tar.bz2
 boost-1.92.0-osx.tar.bz2
 # curl: bundled only when the PostgreSQL server does not ship libcurl (PG15-17);
 # the installer then installs it only if it is still absent
-curl-8.23.0-osx.tar.bz2
+curl-8.24.0-osx.tar.bz2
 tiff-4.7.2-osx.tar.bz2
 jpeg-10-osx.tar.bz2
 expat-2.11.0-osx.tar.bz2
