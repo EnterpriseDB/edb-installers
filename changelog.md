@@ -10,6 +10,10 @@
 - **Dependencies:**
   - Updated `package` to `version`
 -->
+## [19.0-4] (Windows) / [19.0-3] (macOS) - 2026-12-09
+- **Dependencies:**
+  - Updated `curl` to `8.24.0` (security fixes)
+  
 ## [19.0-3] (Windows) / [19.0-2] (macOS) - 2026-12-04
 - **Dependencies:**
   - Update `zstd` to `1.6.0` (security fixes)
