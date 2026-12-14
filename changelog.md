@@ -11,6 +11,11 @@
   - Updated `package` to `version`
 -->
 
+## [18.7-3] (macOS) - 2026-12-14
+
+- **Dependencies:**
+  - Updated `curl` to `8.24.0` (security fixes)
+
 ## [18.7-4] (Windows) - 2026-12-09
 
 - **Changed:**
