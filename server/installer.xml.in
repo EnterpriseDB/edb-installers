@@ -1104,6 +1104,31 @@ EOF
                 <isFalse value="${extract_mode}"/>
             </ruleList>
          </actionGroup>
+        <!-- MAC: remove the now-empty menu folders left in /Applications.
+             Each component deletes only its own shortcuts, so nothing removes the
+             Documentation folder or the "PostgreSQL <ver>" folder itself.
+             rmdir (not deleteFile) only removes a directory that is empty, so the
+             shortcuts of components that are still installed are never touched. -->
+        <actionGroup>
+            <actionList>
+                <runProgram>
+                    <program>/bin/rmdir</program>
+                    <programArguments>"/Applications/${branding}/Documentation"</programArguments>
+                    <abortOnError>0</abortOnError>
+                    <showMessageOnError>0</showMessageOnError>
+                </runProgram>
+                <runProgram>
+                    <program>/bin/rmdir</program>
+                    <programArguments>"/Applications/${branding}"</programArguments>
+                    <abortOnError>0</abortOnError>
+                    <showMessageOnError>0</showMessageOnError>
+                </runProgram>
+            </actionList>
+            <ruleList>
+                <compareText text="${platform_name}" logic="equals" value="osx"/>
+                <compareText text="${branding}" logic="does_not_equal" value=""/>
+            </ruleList>
+        </actionGroup>
     </postUninstallationActionList>
 
     <!-- Final page actions -->
