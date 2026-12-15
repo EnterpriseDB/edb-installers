@@ -4,7 +4,7 @@ project_fontconfig	libfontconfig
 project_freetype	libfreetype
 project_gdal	libgdal libgdal-1.dll libgdal.dll
 project_libmbfl	libmbfl mbfl.dll
-project_geos	libgeos-3 libgeos_c geos_c.dll geos.dll libgeos-3-4-2.dll libgeos_c-1.dll
+project_geos	libgeos libgeos-3 libgeos_c geos_c.dll geos.dll libgeos-3-4-2.dll libgeos_c-1.dll
 project_gettext	intl.dll libintl.dll libintl-8.dll  libintl-9.dll
 project_icu	libicudata libicui18n libicuio libicule libiculx libicutest libicutu libicuuc icudt53.dll icuin53.dll icuio53.dll icule53.dll iculx53.dll icutest53.dll icutu53.dll icuuc53.dll  icudt67.dll icuin67.dll icuio67.dll icutu67.dll icuuc67.dll
 project_jpeg	libjpeg
@@ -98,3 +98,9 @@ project_boost	libboost_system libboost_thread libboost_chrono libboost_regex lib
 project_liblz4	liblz4.dll liblz4.1.9.3 liblz4.1 liblz4
 
 project_zstd	libzstd.dll libzstd.1.5.2 libzstd.1 libzstd
+project_sfcgal	libSFCGAL
+project_gmp	libgmp libgmpxx
+project_mpfr	libmpfr
+project_pcre2	libpcre2-8
+project_sqlite	libsqlite3
+project_protobuf-c	libprotobuf-c
