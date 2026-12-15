@@ -110,3 +110,7 @@ server/scripts/osx/create-debug-symbols.sh "$PG_STAGING" <output-dir>
 ## Signing and notarization
 
 The build steps above do not sign or notarize anything. The released installer app and `.dmg` are code-signed with EDB's Developer ID certificate and notarized with Apple as a separate step after the build.
+
+### Build platform string
+
+The universal binary is configured once, on an arm64 build host, so both slices report `aarch64-apple-darwin<version>` in `version()` and the server startup log, including when running on an Intel Mac. This is build metadata only: the x86_64 slice is compiled for x86_64, and no arm64-specific code is enabled in it. 
